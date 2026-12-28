@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#5b1739">
   <meta name="description" content="You are invited to celebrate the wedding of Siri and Abhishek on 12 May 2027 in Chitradurga.">
+  <!-- Link preview shown when the invitation is shared on WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Siri &amp; Abhishek | Wedding Invitation">
+  <meta property="og:description" content="Join us on 12 May 2027 in Chitradurga.">
+  <meta property="og:url" content="https://abhishekjnaidu.github.io/abhishek-weds-siri/">
+  <!-- TO ADD THE PREVIEW PICTURE LATER:
+       1. Upload a JPG named preview.jpg next to index.html in the repo
+          (about 1200 x 630 pixels, under 300 KB).
+       2. Delete the arrow line above and the arrow line below the next tag. -->
+  <!--
+  <meta property="og:image" content="https://abhishekjnaidu.github.io/abhishek-weds-siri/preview.jpg">
+  -->
   <title>Siri & Abhishek | Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +31,7 @@
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.65}
+    body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.65;font-variant-numeric:lining-nums}
     body.locked{overflow:hidden}
     a{color:inherit}
     button{font:inherit}
@@ -38,12 +50,12 @@
     .btn.outline:hover{background:#f7e9e9}
     .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--marigold);outline-offset:4px}
     /* Opening palace doors */
-    .gate{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at center,#f8e9d0 0%,#9b5b4b 58%,#42162e 100%);display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease,visibility .8s}
+    .gate{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at center,#f8e9d0 0%,#9b5b4b 58%,#42162e 100%);display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease,visibility .8s;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     .gate.dismissed{opacity:0;visibility:hidden;pointer-events:none}
     .gate-glow{position:absolute;width:min(70vw,650px);aspect-ratio:1;border-radius:50%;background:#ffdf9a;filter:blur(75px);opacity:.18;transition:opacity 1.2s,transform 1.2s}
     .gate.opening .gate-glow{opacity:.75;transform:scale(1.4)}
-    .gate-shell{position:relative;width:min(88vw,620px);height:min(76vh,690px);min-height:470px;perspective:1500px;filter:drop-shadow(0 20px 35px #230b1d80)}
-    .gate-arch{position:absolute;inset:0;border:7px double var(--gold-light);border-bottom:0;border-radius:49% 49% 0 0/22% 22% 0 0;background:linear-gradient(145deg,#8e2c56,#4b1734);padding:15px;box-shadow:inset 0 0 0 2px #5b1838,inset 0 0 30px #210b1d}
+    .gate-shell{position:relative;width:min(88vw,620px);height:min(76vh,690px);min-height:470px;-webkit-perspective:1500px;perspective:1500px}
+    .gate-arch{position:absolute;inset:0;border:7px double var(--gold-light);border-bottom:0;border-radius:49% 49% 0 0/22% 22% 0 0;background:linear-gradient(145deg,#8e2c56,#4b1734);padding:15px;box-shadow:0 20px 35px #230b1d80,inset 0 0 0 2px #5b1838,inset 0 0 30px #210b1d}
     .gate-arch:before{content:"";position:absolute;inset:12px;border:1px solid #e9cb85;border-bottom:0;border-radius:49% 49% 0 0/22% 22% 0 0;pointer-events:none}
     .toran{position:absolute;z-index:4;top:-18px;left:50%;transform:translateX(-50%);width:90%;text-align:center;color:#f2ad36;text-shadow:0 2px 4px #56213a;font-size:clamp(1.35rem,4vw,2.5rem);letter-spacing:.17em;white-space:nowrap}
     .toran small{display:block;font:600 .56rem var(--sans);letter-spacing:.22em;color:#ffe7ac;margin-top:-3px}
@@ -51,8 +63,8 @@
     .gate-monogram{font:500 clamp(4rem,13vw,7rem)/1 var(--display);color:#f1d08b;text-shadow:0 4px 18px #230b1d}
     .gate-center .invited{font:500 clamp(2rem,6vw,3.1rem) var(--display);margin:16px 0 2px}
     .gate-center p{font-size:.72rem;letter-spacing:.19em;text-transform:uppercase;color:#f5d9c1}
-    .doors{position:absolute;inset:14% 7% 0;display:flex;z-index:3;transform-style:preserve-3d}
-    .door{position:relative;width:50%;height:100%;background:linear-gradient(105deg,#a93668,#7e214d 45%,#591735);border:5px double #e6c47c;box-shadow:inset 0 0 0 7px #6d1e43,inset 0 0 30px #3c102a;transform-style:preserve-3d;transition:transform 1.65s cubic-bezier(.72,0,.2,1)}
+    .doors{position:absolute;inset:14% 7% 0;display:flex;z-index:3;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+    .door{position:relative;width:50%;height:100%;background:linear-gradient(105deg,#a93668,#7e214d 45%,#591735);border:5px double #e6c47c;box-shadow:inset 0 0 0 7px #6d1e43,inset 0 0 30px #3c102a;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-transition:-webkit-transform 1.65s cubic-bezier(.72,0,.2,1);transition:transform 1.65s cubic-bezier(.72,0,.2,1)}
     .door.left{transform-origin:left center;border-radius:48% 0 0 0/20% 0 0 0}
     .door.right{transform-origin:right center;border-radius:0 48% 0 0/0 20% 0 0}
     .door:before{content:"";position:absolute;inset:13px;border:1px solid #edce8c}
@@ -60,10 +72,10 @@
     .door-panel{position:absolute;inset:31% 17% 20%;border:1px solid #e3bd75;border-radius:48% 48% 3px 3px/18% 18% 3px 3px;display:grid;place-items:center;color:#f3d28d;font:500 clamp(2rem,6vw,3.5rem) var(--display);z-index:1}
     .door-knob{position:absolute;top:53%;width:10px;height:10px;border-radius:50%;background:#f2d18a;box-shadow:0 0 0 4px #9c6839,0 0 12px #f6d995;z-index:2}
     .left .door-knob{right:12px}.right .door-knob{left:12px}
-    .gate.opening .door.left{transform:rotateY(-112deg)}.gate.opening .door.right{transform:rotateY(112deg)}
+    .gate.opening .door.left{-webkit-transform:rotateY(-112deg);transform:rotateY(-112deg)}.gate.opening .door.right{-webkit-transform:rotateY(112deg);transform:rotateY(112deg)}
+    .gate.opening .gate-cta{opacity:0;pointer-events:none;transition:opacity .3s}
     .gate-cta{position:absolute;z-index:8;bottom:7%;left:50%;transform:translateX(-50%);width:max-content;text-align:center}
     .gate-cta button{border:1px solid #f0d18c;background:#591735;color:#fff4dc;padding:13px 25px;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;cursor:pointer;box-shadow:0 7px 24px #210b1d60}
-    .skip-gate{display:block;margin:12px auto 0;border:0;background:none;color:#fff0d7;text-decoration:underline;font-size:.72rem;cursor:pointer}
     /* Main invitation */
     main{overflow:hidden}
     .hero{min-height:760px;padding:88px 20px 82px;background:linear-gradient(180deg,#fffaf1,#f8ecdf 82%,#fff9ef);position:relative;text-align:center}
@@ -83,19 +95,15 @@
     .blessing{max-width:520px;margin:25px auto;color:#725b58;font:italic 1.2rem/1.55 var(--serif)}
     .hero-meta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px;color:var(--pink-deep);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
     .hero-meta span{padding:8px 13px;border-top:1px solid var(--gold-light);border-bottom:1px solid var(--gold-light)}
-    .small-photos{display:flex;justify-content:center;gap:18px;margin:42px auto 0}
-    .small-photo{width:92px;height:112px;border:3px double var(--gold);padding:4px;background:#fff8eb;border-radius:48% 48% 3px 3px/30% 30% 3px 3px}
-    .small-photo .photo-slot{border-radius:inherit;background:linear-gradient(145deg,#f2d7c3,#d69aa0)}
-    .small-photo .photo-placeholder{padding:4px}.small-photo .symbol{font-size:1.8rem}.small-photo small{font-size:.48rem}
     .countdown-section{background:var(--pink-deep);color:#fff4df;text-align:center;padding:72px 20px;position:relative}
     .countdown-section:before,.countdown-section:after{content:"✦  ❧  ✦";position:absolute;left:0;right:0;color:#d6ae70;letter-spacing:1.3em;font-size:.9rem}
     .countdown-section:before{top:18px}.countdown-section:after{bottom:18px}
     .countdown-section .eyebrow{color:#e8c989}
     .countdown-section h2{font:500 clamp(2.2rem,5vw,3.3rem) var(--display);margin:9px 0 28px}
-    .countdown{display:flex;justify-content:center;gap:clamp(8px,3vw,28px);flex-wrap:wrap}
-    .time-unit{min-width:76px;padding:12px 15px;border:1px solid #d4ad6d66;background:#ffffff08}
-    .time-unit strong{display:block;font:500 clamp(2.2rem,6vw,3.6rem)/1 var(--serif);color:#f2d79e;font-variant-numeric:tabular-nums}
-    .time-unit span{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:#f5dfc5}
+    .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2vw,24px);max-width:600px;margin:auto}
+    .time-unit{padding:12px 2px;border:1px solid #d4ad6d66;background:#ffffff08}
+    .time-unit strong{display:block;font:500 clamp(2.2rem,6vw,3.6rem)/1 var(--serif);color:#f2d79e;font-variant-numeric:lining-nums tabular-nums}
+    .time-unit span{font-size:.63rem;letter-spacing:.08em;text-transform:uppercase;color:#f5dfc5}
     #countdown-message{font:italic 1.45rem var(--serif);color:#f3d99e;margin:20px 0 0}
     .events{background:var(--paper)}
     .event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -146,13 +154,15 @@
       .hero-arch{height:340px}.event-grid,.venue-card,.contact-grid{grid-template-columns:1fr}
       .event-grid{gap:16px}.event-card{padding:30px 20px}
       .venue-card{gap:0}.venue-copy{padding:28px 20px}.map-panel{min-height:235px}
-      .small-photos{margin-top:30px}.gate-shell{width:91vw;height:min(72vh,610px);min-height:430px}
-      .gate-cta{bottom:6%}.hero-meta{gap:8px}.hero-meta span{font-size:.68rem}
+      .gate-shell{width:91vw;height:min(72vh,610px);min-height:430px}
+      .gate-cta{bottom:6%}.gate-center{inset:17% 20% 13%}.gate-center p{line-height:1.8}.toran small{margin-top:16px;font-size:.5rem;letter-spacing:.12em}.hero-meta{gap:8px}.hero-meta span{font-size:.68rem}
     }
-    @media(max-width:390px){.hero-arch{height:300px}.gate-shell{min-height:400px}.gate-center{inset:19% 8% 15%}.gate-cta button{padding:11px 17px}}
+    @media(max-width:390px){.hero-arch{height:300px}.gate-shell{min-height:400px}.gate-center{inset:19% 19% 15%}.gate-center p{letter-spacing:.12em}.gate-cta button{padding:11px 17px}}
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
       .reveal{opacity:1;transform:none}
+      .door{transition-duration:1.65s!important}
+      .gate{transition-duration:.8s!important}
     }
   </style>
 </head>
@@ -173,7 +183,6 @@
       </div>
       <div class="gate-cta">
         <button id="openGate" type="button">✧ &nbsp; Tap to Open the Doors &nbsp; ✧</button>
-        <button class="skip-gate" id="skipGate" type="button">Skip and view invitation</button>
       </div>
     </div>
   </section>
@@ -192,11 +201,6 @@
         <p class="blessing reveal">“Together with our families, we invite you to celebrate the beginning of our forever.”</p>
         <div class="ornament reveal">✦ ❧ ✦</div>
         <div class="hero-meta reveal"><span>Wednesday, 12 May 2027</span><span>Muhurtham · 10:30 AM IST</span></div>
-        <p class="reveal" style="font:500 1.2rem var(--serif);color:var(--pink-deep);margin:17px 0 0">Sri Rama Kalyana Mantapa · Chitradurga</p>
-        <div class="small-photos reveal">
-          <div class="small-photo"><div class="photo-slot" id="optionalPhoto1"><div class="photo-placeholder"><span class="symbol">❧</span><small>Photo 2</small></div></div></div>
-          <div class="small-photo"><div class="photo-slot" id="optionalPhoto2"><div class="photo-placeholder"><span class="symbol">✿</span><small>Photo 3</small></div></div></div>
-        </div>
       </div>
     </section>
 
@@ -211,7 +215,6 @@
           <div class="time-unit"><strong id="seconds">00</strong><span>Seconds</span></div>
         </div>
         <p id="countdown-message" hidden>Today marks the beginning of forever.</p>
-        <div style="margin-top:27px"><a class="btn outline" id="calendarButton" href="#">＋ &nbsp; Add to Calendar</a></div>
       </div>
     </section>
 
@@ -228,7 +231,7 @@
           </article>
           <article class="event-card reveal">
             <div class="event-icon" aria-hidden="true">♕</div><div class="eyebrow">The auspicious moment</div>
-            <h3>Wedding / Muhurtham</h3><div class="event-date">Wednesday · 12 May 2027</div>
+            <h3>Muhurtham</h3><div class="event-date">Wednesday · 12 May 2027</div>
             <div class="event-time">10:30 AM IST</div>
             <p class="event-place"><strong>Sri Rama Kalyana Mantapa</strong><br>Chitradurga, Karnataka</p>
             <div class="ornament">✦ ❧ ✦</div>
@@ -247,7 +250,6 @@
             <p>Challakere Road, Madakaripura</p><p>Chitradurga, Karnataka, India</p>
             <div class="venue-actions">
               <a class="btn" href="https://share.google/nB198k3PtqlJwe7xZ" target="_blank" rel="noopener noreferrer">↗ Navigate with Google Maps</a>
-              <a class="btn outline" href="https://www.google.com/maps/search/?api=1&query=Sri+Rama+Kalyana+Mantapa%2C+Challakere+Road%2C+Madakaripura%2C+Chitradurga%2C+Karnataka%2C+India" target="_blank" rel="noopener noreferrer">Open Map</a>
             </div>
           </div>
           <a class="map-panel" href="https://share.google/nB198k3PtqlJwe7xZ" target="_blank" rel="noopener noreferrer" aria-label="Open wedding venue in Google Maps" style="text-decoration:none">
@@ -262,7 +264,7 @@
         <div class="section-title reveal"><div class="eyebrow">We're happy to help</div><h2>For Any Wedding Enquiries</h2><div class="rule">❧</div><p>Please reach out if you need any information about the celebration.</p></div>
         <div class="contact-grid">
           <article class="contact-card primary reveal">
-            <div class="role">Primary contact</div><h3>Janardhana B C</h3><div class="role">Father</div>
+            <div class="role">Primary contact</div><h3>Janardhana B C</h3><div class="role">Groom's Father</div>
             <div class="phone">+91 98446 32465</div>
             <div class="contact-actions">
               <a class="btn" href="https://wa.me/919844632465?text=Hello%20Janardhan%2C%20I%20am%20contacting%20you%20regarding%20Siri%20and%20Abhishek%27s%20wedding.%20I%20would%20like%20some%20information." target="_blank" rel="noopener noreferrer">☏ WhatsApp</a>
@@ -301,37 +303,32 @@
        Leave a value unchanged/empty to keep its graceful placeholder.
        ========================================================= */
     const weddingPhotos = {
-      hero: "ADD_MAIN_COUPLE_PHOTO_URL",
-      optional1: "ADD_OPTIONAL_PHOTO_1_URL",
-      optional2: "ADD_OPTIONAL_PHOTO_2_URL"
+      hero: "ADD_MAIN_COUPLE_PHOTO_URL"
     };
     const weddingMusic = "ADD_BACKGROUND_MUSIC_MP3_URL_HERE";
 
     const weddingConfig = {
       mapsUrl: "https://share.google/nB198k3PtqlJwe7xZ",
-      weddingStart: "2027-05-12T10:30:00+05:30",
-      calendarTitle: "Wedding of Siri & Abhishek",
-      calendarDescription: "Wedding / Muhurtham of Siri and Abhishek at Sri Rama Kalyana Mantapa, Chitradurga.",
-      calendarLocation: "Sri Rama Kalyana Mantapa, Challakere Road, Madakaripura, Chitradurga, Karnataka, India"
+      weddingStart: "2027-05-12T10:30:00+05:30"
     };
 
-    // Palace door opening: both the main action and skip link enter the invitation.
+    // Palace door opening: a tap anywhere enters the invitation.
     const gate = document.getElementById("palaceGate");
     let gateOpened = false;
     function enterInvitation(animate = true) {
       if (gateOpened) return;
       gateOpened = true;
       document.body.classList.remove("locked");
-      if (!animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!animate) {
         gate.classList.add("dismissed");
       } else {
         gate.classList.add("opening");
-        window.setTimeout(() => gate.classList.add("dismissed"), 1450);
+        window.setTimeout(() => gate.classList.add("dismissed"), 2300);
       }
-      window.setTimeout(() => document.getElementById("home").scrollIntoView({behavior:"smooth"}), animate ? 950 : 0);
+      window.scrollTo(0, 0);
     }
-    document.getElementById("openGate").addEventListener("click", () => enterInvitation(true));
-    document.getElementById("skipGate").addEventListener("click", () => enterInvitation(false));
+    // A tap anywhere on the opening screen (doors included) opens it; the button's click bubbles up here.
+    gate.addEventListener("click", () => enterInvitation(true));
 
     // Only replace a placeholder when a usable image URL has been configured.
     function setPhoto(targetId, url, label) {
@@ -345,8 +342,6 @@
       img.src = url;
     }
     setPhoto("heroPhoto", weddingPhotos.hero, "Siri and Abhishek");
-    setPhoto("optionalPhoto1", weddingPhotos.optional1, "Wedding photograph");
-    setPhoto("optionalPhoto2", weddingPhotos.optional2, "Wedding photograph");
 
     // IST is UTC+05:30. The ISO timestamp includes the explicit offset.
     const weddingTime = new Date(weddingConfig.weddingStart).getTime();
@@ -368,29 +363,6 @@
     }
     updateCountdown();
     window.setInterval(updateCountdown, 1000);
-
-    // Calendar file: local wall time is explicitly set to 10:30 IST (UTC+05:30).
-    function toIcsDate(date) {
-      return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    }
-    const calendarStart = new Date(weddingConfig.weddingStart);
-    const calendarEnd = new Date(calendarStart.getTime() + 2 * 60 * 60 * 1000);
-    const escapeIcs = value => value.replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
-    const ics = [
-      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Siri and Abhishek//Wedding Invitation//EN",
-      "CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",
-      "UID:siri-abhishek-wedding-20270512@example.com",
-      "DTSTAMP:" + toIcsDate(new Date()),
-      "DTSTART:" + toIcsDate(calendarStart),
-      "DTEND:" + toIcsDate(calendarEnd),
-      "SUMMARY:" + escapeIcs(weddingConfig.calendarTitle),
-      "DESCRIPTION:" + escapeIcs(weddingConfig.calendarDescription),
-      "LOCATION:" + escapeIcs(weddingConfig.calendarLocation),
-      "END:VEVENT","END:VCALENDAR"
-    ].join("\r\n");
-    const calendarLink = document.getElementById("calendarButton");
-    calendarLink.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar;charset=utf-8"}));
-    calendarLink.download = "Siri-and-Abhishek-Wedding.ics";
 
     // Optional background music: hidden unless a real URL is configured.
     const audio = document.getElementById("weddingAudio");
